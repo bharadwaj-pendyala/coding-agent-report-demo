@@ -48,11 +48,15 @@ Both presenter scripts replace the database's entire `public` schema. They requi
 In another terminal, activate the same environment and export the same `DATABASE_URL`. Run from `working/`:
 
 ```bash
+source ../.venv/bin/activate
+export DATABASE_URL=postgresql://127.0.0.1:55439/coding_agents_demo
 python smoke.py
 curl -s http://127.0.0.1:8000/reports/1 -H 'X-Demo-Tenant: acme'
 python worker.py
 curl -s http://127.0.0.1:8000/reports/1 -H 'X-Demo-Tenant: acme'
 ```
+
+`smoke.py` uses only the standard library, so it passes in any Python environment. `worker.py` needs the installed requirements. If it fails with `ModuleNotFoundError: No module named 'psycopg'`, this terminal has a different environment active. Activate `.venv` and run it again.
 
 On a fresh starter database the smoke request creates job 1. Before the worker runs its status is `pending`; afterward it is `complete` with `{"total_cents":4200}`. The seeded acme invoices are 1200 and 3000 cents. The other tenant has 900 cents.
 
