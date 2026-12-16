@@ -12,6 +12,8 @@ class ReportRequest(BaseModel):
 
 
 Tenant = Annotated[str, Header(alias="X-Demo-Tenant", min_length=1, max_length=40)]
+
+
 IdempotencyKey = Annotated[
     str | None, Header(alias="Idempotency-Key", min_length=1, max_length=80)
 ]
@@ -22,18 +24,23 @@ def create_report(
     body: ReportRequest, tenant: Tenant, idempotency_key: IdempotencyKey = None
 ):
     with connect() as db:
+        # The unique (tenant, idempotency_key) constraint makes concurrent
+        # retries wait for the first insert; NULL keys never conflict.
         job = db.execute(
             "INSERT INTO reports (tenant, month, idempotency_key) VALUES (%s, %s, %s) "
-            "ON CONFLICT (tenant, idempotency_key) DO NOTHING RETURNING id, month",
+            "ON CONFLICT (tenant, idempotency_key) DO NOTHING RETURNING id",
             (tenant, body.month, idempotency_key),
         ).fetchone()
         if job is None:
             job = db.execute(
-                "SELECT id, month FROM reports WHERE tenant = %s AND idempotency_key = %s",
+                "SELECT id, month FROM reports "
+                "WHERE tenant = %s AND idempotency_key = %s",
                 (tenant, idempotency_key),
             ).fetchone()
-        if job["month"] != body.month:
-            raise HTTPException(409, "Idempotency key already used for a different month")
+            if job["month"] != body.month:
+                raise HTTPException(
+                    409, "Idempotency-Key was already used for a different month"
+                )
     return {"job_id": job["id"]}
 
 

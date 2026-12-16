@@ -116,4 +116,4 @@ The solutions use `UNIQUE(tenant, idempotency_key)`, `INSERT ... ON CONFLICT DO 
 
 `X-Demo-Tenant` is a demo identity input, not authentication. Months are limited to 2026. Keys are retained indefinitely. Schema reset replaces production migration work. Results remain in PostgreSQL, so this does not demonstrate exactly-once external delivery, every crash schedule, or production security. Five synchronized rounds do not prove every possible interleaving.
 
-See [PROVENANCE.md](PROVENANCE.md) for the distinction between the prepared reference and the interrupted then resumed actual run, and [VALIDATION.md](VALIDATION.md) for this standalone extraction's checks. No source license was supplied; no reuse license is inferred here.
+See [PROVENANCE.md](PROVENANCE.md) for the distinction between the prepared reference and the actual captured run, and [VALIDATION.md](VALIDATION.md) for this standalone extraction's checks. No source license was supplied; no reuse license is inferred here.
