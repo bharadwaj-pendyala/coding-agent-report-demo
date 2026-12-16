@@ -1,0 +1,10 @@
+PASS: one request creates a report. Retries have not been checked.
+{
+  "id": 1,
+  "tenant": "acme",
+  "month": "2026-11",
+  "status": "complete",
+  "result": {
+    "total_cents": 4200
+  }
+}

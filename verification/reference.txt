@@ -1,0 +1,16 @@
+PASS: existing single-request behavior
+round 1: 20 responses; distinct job IDs: 1
+round 1: matching rows: 1; total new jobs: 1
+round 2: 20 responses; distinct job IDs: 1
+round 2: matching rows: 1; total new jobs: 1
+round 3: 20 responses; distinct job IDs: 1
+round 3: matching rows: 1; total new jobs: 1
+round 4: 20 responses; distinct job IDs: 1
+round 4: matching rows: 1; total new jobs: 1
+round 5: 20 responses; distinct job IDs: 1
+round 5: matching rows: 1; total new jobs: 1
+PASS: replay, conflict, tenant scope, separate intent, unkeyed clients, input validation
+PASS: API restart preserves the original job ID
+PASS: durable work drained, tenant totals correct, second drain unchanged
+API log: /var/folders/2g/mktwnhyn3m5gtg4nv9ckq4sm0000gn/T/coding-agents-check-tywpwqut/api.log
+ACCEPTED: the demonstrated contract passed. This is not a production certification.

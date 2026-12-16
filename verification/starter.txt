@@ -1,0 +1,16 @@
+PASS: existing single-request behavior
+round 1: 20 responses; distinct job IDs: 20
+API log: /var/folders/2g/mktwnhyn3m5gtg4nv9ckq4sm0000gn/T/coding-agents-check-svcth3bf/api.log
+Traceback (most recent call last):
+  File "/Users/bharad/.codex/worktrees/coding-agents/bharad-portfolio/examples/coding-agents/presenter/verify.py", line 218, in <module>
+    main()
+    ~~~~^^
+  File "/Users/bharad/.codex/worktrees/coding-agents/bharad-portfolio/examples/coding-agents/presenter/verify.py", line 200, in main
+    original, key = check_retries(db)
+                    ~~~~~~~~~~~~~^^^^
+  File "/Users/bharad/.codex/worktrees/coding-agents/bharad-portfolio/examples/coding-agents/presenter/verify.py", line 103, in check_retries
+    require(len(set(ids)) == 1, "Concurrent retry returned multiple job IDs")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bharad/.codex/worktrees/coding-agents/bharad-portfolio/examples/coding-agents/presenter/verify.py", line 25, in require
+    raise AssertionError(message)
+AssertionError: Concurrent retry returned multiple job IDs

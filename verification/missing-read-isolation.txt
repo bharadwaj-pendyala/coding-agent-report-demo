@@ -1,0 +1,31 @@
+PASS: existing single-request behavior
+round 1: 20 responses; distinct job IDs: 1
+round 1: matching rows: 1; total new jobs: 1
+round 2: 20 responses; distinct job IDs: 1
+round 2: matching rows: 1; total new jobs: 1
+round 3: 20 responses; distinct job IDs: 1
+round 3: matching rows: 1; total new jobs: 1
+round 4: 20 responses; distinct job IDs: 1
+round 4: matching rows: 1; total new jobs: 1
+round 5: 20 responses; distinct job IDs: 1
+round 5: matching rows: 1; total new jobs: 1
+API log: /var/folders/2g/mktwnhyn3m5gtg4nv9ckq4sm0000gn/T/coding-agents-check-pz8mr7jn/api.log
+Traceback (most recent call last):
+  File "/Users/bharad/.codex/worktrees/coding-agents/bharad-portfolio/examples/coding-agents/presenter/verify.py", line 218, in <module>
+    main()
+    ~~~~^^
+  File "/Users/bharad/.codex/worktrees/coding-agents/bharad-portfolio/examples/coding-agents/presenter/verify.py", line 201, in main
+    check_contract(db, original, key)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/bharad/.codex/worktrees/coding-agents/bharad-portfolio/examples/coding-agents/presenter/verify.py", line 130, in check_contract
+    require(
+    ~~~~~~~^
+        request(f"/reports/{original}", tenant="other", method="GET")[0] == 404,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "Cross-tenant report read succeeded",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/bharad/.codex/worktrees/coding-agents/bharad-portfolio/examples/coding-agents/presenter/verify.py", line 25, in require
+    raise AssertionError(message)
+AssertionError: Cross-tenant report read succeeded
